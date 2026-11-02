@@ -29,6 +29,7 @@
   <ul class="nav__links">
     <li><a href="#build" data-i18n="nav.build">The build</a></li>
     <li><a href="#materials" data-i18n="nav.materials">Materials</a></li>
+    <li><a href="#yards" data-i18n="nav.yards">Real yards</a></li>
     <li><a href="#sketch" data-i18n="nav.sketch">Sketch your yard</a></li>
     <li><a href="#area" data-i18n="nav.area">Where we work</a></li>
   </ul>
@@ -37,6 +38,7 @@
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="es" aria-pressed="false">ES</button>
     </div>
+    <a class="nav__ig" href="https://www.instagram.com/gallo_de_tierralandscape/" target="_blank" rel="noopener" aria-label="Instagram: @gallo_de_tierralandscape (opens in a new tab)" data-i18n-attr="aria-label:ig.aria"><span class="igtile igtile--sm" aria-hidden="true"><svg class="ic"><use href="#i-ig"/></svg></span><span class="nav__ig-t">Instagram</span></a>
     <a class="btn btn--lime btn--sm nav__call" href="tel:+16027177747"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>(602) 717-7747</span></a>
   </div>
 </nav>
@@ -72,10 +74,20 @@
 <!-- ============================================================ THE BUILD -->
 <section class="build" id="build" aria-labelledby="build-h">
   <div class="build__intro wrap">
-    <p class="kicker mono" data-i18n="build.k">01 / The part nobody sees</p>
-    <h2 class="h2" id="build-h" data-i18n="build.h">Built from the ground up.</h2>
-    <p class="lead" data-i18n="build.lead">Pretty stone on bad ground cracks, sinks and heaves. What's under it decides how long it lasts. Here's how a yard goes in, layer by layer.</p>
-    <p class="build__note build__note--m" data-i18n="build.note">Depths shown are typical. Real numbers depend on your ground and what goes on top; a driveway gets more base than a walkway. Isaac sets them after he sees your yard.</p>
+    <div class="build__introcopy">
+      <p class="kicker mono" data-i18n="build.k">01 / The part nobody sees</p>
+      <h2 class="h2" id="build-h" data-i18n="build.h">Built from the ground up.</h2>
+      <p class="lead" data-i18n="build.lead">Pretty stone on bad ground cracks, sinks and heaves. What's under it decides how long it lasts. Here's how a yard goes in, layer by layer.</p>
+      <p class="build__note build__note--m" data-i18n="build.note">Depths shown are typical. Real numbers depend on your ground and what goes on top; a driveway gets more base than a walkway. Isaac sets them after he sees your yard.</p>
+    </div>
+    <figure class="midjob frame">
+      <picture>
+        <source type="image/webp" srcset="assets/work/job-8.webp">
+        <img src="assets/work/job-8.jpg" width="414" height="414" loading="lazy" decoding="async" alt="A backyard mid-job: cream travertine patio with a long strip of turf down the middle, a wet saw on a stand, orange buckets and hoses, bare dirt still in one corner." data-i18n-alt="midjob.alt">
+      </picture>
+      <span class="frame__tag tag" data-i18n="midjob.tag">Mid-job</span>
+      <figcaption class="frame__cap"><span data-i18n="midjob.cap">Travertine and turf going in.</span></figcaption>
+    </figure>
   </div>
   <div class="build__track" id="buildTrack">
     <div class="build__stage">
@@ -109,11 +121,99 @@
   <div class="mats__rail" id="matsRail"></div>
 </section>
 
+<!-- ============================================================ REAL YARDS -->
+<section class="yards scope-dark" id="yards" aria-labelledby="yards-h">
+  <div class="yards__topo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="yards__head">
+      <div>
+        <p class="kicker mono" data-i18n="yards.k">03 / Off the job site</p>
+        <h2 class="h2" id="yards-h" data-i18n="yards.h">Real yards.</h2>
+        <p class="lead" data-i18n="yards.lead">Photos from finished jobs. Pick a material to see where it went in.</p>
+      </div>
+      <div class="seg yards__filter" role="group" aria-label="Show photos with" data-i18n-attr="aria-label:yards.show">
+        <span class="seg__label mono" data-i18n="yards.showl">Show</span>
+        <button type="button" data-f="all" aria-pressed="true" data-i18n="yards.all">All</button>
+        <button type="button" data-f="travertine" aria-pressed="false" data-i18n="svc.trav">Travertine</button>
+        <button type="button" data-f="pavers" aria-pressed="false" data-i18n="svc.pav">Pavers</button>
+        <button type="button" data-f="turf" aria-pressed="false" data-i18n="svc.turf">Turf</button>
+      </div>
+    </div>
+    <p class="sr-only" id="yardsCount" aria-live="polite"></p>
+    <div class="yards__grid" id="yardsGrid">
+      <figure class="shot frame shot--a shot--big" data-mats="travertine turf">
+        <picture>
+          <source type="image/webp" srcset="assets/work/job-4-900.webp 900w, assets/work/job-4-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 66vw">
+          <img src="assets/work/job-4-1200.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Backyard with a silver travertine patio under a covered porch and long travertine stepping slabs set into turf, palms and blue sky behind." data-i18n-alt="yards.a4">
+        </picture>
+        <span class="frame__no mono" aria-hidden="true">01</span>
+        <figcaption class="frame__cap"><span class="frame__mats mono"><span data-i18n="svc.trav">Travertine</span><span data-i18n="svc.turf">Turf</span></span><span data-i18n="yards.c4">Travertine patio + steppers set in turf</span></figcaption>
+      </figure>
+      <figure class="shot frame shot--b" data-mats="turf pavers travertine">
+        <picture>
+          <source type="image/webp" srcset="assets/work/job-7.webp">
+          <img src="assets/work/job-7.jpg" width="414" height="414" loading="lazy" decoding="async" alt="A curved turf lawn with a paver border, travertine steppers near the house, and rock ground cover around it." data-i18n-alt="yards.a7">
+        </picture>
+        <span class="frame__no mono" aria-hidden="true">02</span>
+        <figcaption class="frame__cap"><span class="frame__mats mono"><span data-i18n="svc.turf">Turf</span><span data-i18n="svc.pav">Pavers</span><span data-i18n="svc.trav">Travertine</span></span><span data-i18n="yards.c7">Curved turf lawn, paver edge, travertine steppers</span></figcaption>
+      </figure>
+      <figure class="shot frame shot--c" data-mats="pavers turf">
+        <picture>
+          <source type="image/webp" srcset="assets/work/job-1.webp">
+          <img src="assets/work/job-1.jpg" width="414" height="414" loading="lazy" decoding="async" alt="Paver patio under a covered porch at golden hour, with turf beyond it." data-i18n-alt="yards.a1">
+        </picture>
+        <span class="frame__no mono" aria-hidden="true">03</span>
+        <figcaption class="frame__cap"><span class="frame__mats mono"><span data-i18n="svc.pav">Pavers</span><span data-i18n="svc.turf">Turf</span></span><span data-i18n="yards.c1">Paver patio under the porch, turf beyond</span></figcaption>
+      </figure>
+      <figure class="shot frame shot--d shot--big" data-mats="turf pavers">
+        <picture>
+          <source type="image/webp" srcset="assets/work/job-2-900.webp 900w, assets/work/job-2-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 66vw">
+          <img src="assets/work/job-2-1200.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="A new-build backyard: rock ground cover wall to wall, a square of turf bordered by pavers, and a paver path to the patio." data-i18n-alt="yards.a2">
+        </picture>
+        <span class="frame__no mono" aria-hidden="true">04</span>
+        <figcaption class="frame__cap"><span class="frame__mats mono"><span data-i18n="svc.turf">Turf</span><span data-i18n="svc.pav">Pavers</span></span><span data-i18n="yards.c2">Rock ground cover, a square of turf bordered in pavers</span></figcaption>
+      </figure>
+      <figure class="shot frame shot--e" data-mats="pavers turf">
+        <picture>
+          <source type="image/webp" srcset="assets/work/job-5.webp">
+          <img src="assets/work/job-5.jpg" width="414" height="414" loading="lazy" decoding="async" alt="A square of pavers inside a turf border, with rock all around it, in low sun." data-i18n-alt="yards.a5">
+        </picture>
+        <span class="frame__no mono" aria-hidden="true">05</span>
+        <figcaption class="frame__cap"><span class="frame__mats mono"><span data-i18n="svc.pav">Pavers</span><span data-i18n="svc.turf">Turf</span></span><span data-i18n="yards.c5">Paver square inside a turf border</span></figcaption>
+      </figure>
+      <figure class="shot frame shot--f" data-mats="turf">
+        <picture>
+          <source type="image/webp" srcset="assets/work/job-3.webp">
+          <img src="assets/work/job-3.jpg" width="414" height="414" loading="lazy" decoding="async" alt="A front yard of turf under a big date palm, in front of a white stucco house." data-i18n-alt="yards.a3">
+        </picture>
+        <span class="frame__no mono" aria-hidden="true">06</span>
+        <figcaption class="frame__cap"><span class="frame__mats mono"><span data-i18n="svc.turf">Turf</span></span><span data-i18n="yards.c3">Front yard turf under a big palm</span></figcaption>
+      </figure>
+    </div>
+
+    <a class="igband" href="https://www.instagram.com/gallo_de_tierralandscape/" target="_blank" rel="noopener">
+      <span class="igband__post">
+        <picture>
+          <source type="image/webp" srcset="assets/work/job-6.webp">
+          <img src="assets/work/job-6.jpg" width="292" height="272" loading="lazy" decoding="async" alt="" >
+        </picture>
+        <span class="igtile igtile--badge" aria-hidden="true"><svg class="ic"><use href="#i-ig"/></svg></span>
+      </span>
+      <span class="igband__copy">
+        <span class="igband__k mono" data-i18n="ig.more">See more on Instagram</span>
+        <span class="igband__handle">@gallo_<wbr>de_<wbr>tierralandscape</span>
+        <span class="igband__sub" data-i18n="ig.sub">More photos of the work.</span>
+      </span>
+      <span class="igband__go"><span data-i18n="ig.open">Open Instagram</span><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+    </a>
+  </div>
+</section>
+
 <!-- ============================================================ SKETCH -->
 <section class="sketch" id="sketch" aria-labelledby="sketch-h">
   <div class="wrap">
     <div class="sketch__head">
-      <p class="kicker mono" data-i18n="sketch.k">03 / Your turn</p>
+      <p class="kicker mono" data-i18n="sketch.k">04 / Your turn</p>
       <h2 class="h2" id="sketch-h" data-i18n="sketch.h">Sketch your yard.</h2>
       <p class="lead" data-i18n="sketch.lead">Pick front or back. Tap an area, pick what goes there. Then text it to Isaac for a free estimate. No prices here: every yard is different, so he looks first.</p>
     </div>
@@ -162,7 +262,7 @@
 <section class="area scope-dark" id="area" aria-labelledby="area-h">
   <div class="wrap area__grid">
     <div class="area__copy">
-      <p class="kicker mono" data-i18n="area.k">04 / Where we work</p>
+      <p class="kicker mono" data-i18n="area.k">05 / Where we work</p>
       <h2 class="h2" id="area-h" data-i18n="area.h">All over the Valley.</h2>
       <p class="lead" data-i18n="area.lead">West Valley to the East Valley, north Phoenix down to the San Tan foothills. If you're in the Valley, send a text.</p>
       <ul class="area__list" id="cityList"></ul>
@@ -208,7 +308,7 @@
       <p><a href="tel:+16027177747">(602) 717-7747</a></p>
     </div>
     <div class="foot__col foot__social">
-      <a href="https://www.instagram.com/gallo_de_tierralandscape/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+      <a class="foot__ig" href="https://www.instagram.com/gallo_de_tierralandscape/" target="_blank" rel="noopener"><span class="igtile" aria-hidden="true"><svg class="ic"><use href="#i-ig"/></svg></span><span><span class="foot__igk mono">Instagram</span>@gallo_de_tierralandscape</span></a>
       <a href="https://www.facebook.com/share/1GNvhfBUQz/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
     </div>
   </div>
@@ -227,6 +327,7 @@
   <symbol id="i-text" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 9.5h8M8 12.5h5"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v15M6 13l6 6 6-6"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 16 17 7M9 7h8v8"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .4-1.8 1.9-1.8h1.8V2.6A23 23 0 0 0 15 2.4c-2.7 0-4.4 1.6-4.4 4.6v2.5H7.5V13h3.1v8z"/></symbol>
 </svg>
 

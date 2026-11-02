@@ -347,11 +347,12 @@
           <p class="mat__tag">${m.tag}</p>
           <div class="mat__cols">
             <ul class="mat__facts">${m.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
-            <div><p class="mat__best"><b class="mono">${T().best}</b><span>${m.best}</span></p>${opts}</div>
+            <div><p class="mat__best"><b class="mono">${T().best}</b><span>${m.best}</span></p>${opts}${YARD_MATS.has(m.key) ? `<a class="mat__jobs" href="#yards" data-show="${m.key}"><span>${T().seeJobs}</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>` : ""}</div>
           </div>
         </div>
       </article>`;
     }).join("");
+    $$(".mat__jobs", rail).forEach((a) => a.addEventListener("click", (e) => { e.stopPropagation(); setYardFilter(a.dataset.show); }));
     const panels = $$(".mat", rail);
     const loadTex = () => panels.forEach((p) => (p.style.backgroundImage = `url(${TEX(matState[p.dataset.key])})`));
     if (renderMats.loaded) loadTex(); else onVisible(rail, () => { renderMats.loaded = true; loadTex(); }, "800px");
@@ -385,6 +386,25 @@
       }));
     });
   }
+
+  /* ============================================================ REAL YARDS */
+  // Only materials that actually appear in the job photos get a filter / link.
+  const YARD_MATS = new Set(["travertine", "pavers", "turf"]);
+  let yardFilter = "all";
+  function setYardFilter(f) {
+    yardFilter = YARD_MATS.has(f) ? f : "all";
+    $$(".yards__filter button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === yardFilter)));
+    let n = 0;
+    $$("#yardsGrid .shot").forEach((s) => {
+      const on = yardFilter === "all" || s.dataset.mats.split(" ").includes(yardFilter);
+      s.classList.toggle("is-dim", !on);
+      s.classList.toggle("is-match", on && yardFilter !== "all");
+      if (on) n++;
+    });
+    $("#yardsCount").textContent = T().photos(n);
+  }
+  $$(".yards__filter button").forEach((b) => b.addEventListener("click", () => setYardFilter(b.dataset.f)));
+  document.addEventListener("langchange", () => { if ($("#yardsCount").textContent) setYardFilter(yardFilter); });
 
   /* ============================================================ SKETCH YOUR YARD */
   const plan = $("#plan");

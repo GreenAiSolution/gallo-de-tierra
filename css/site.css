@@ -15,6 +15,9 @@
   --terra: #D2693A;
   --plate: #F4EEE2;
   --black: #0B0C0A;
+  /* Instagram glyph tile (brand-recognisable gradient, used only on the IG sign) */
+  --ig-1: #FEDA75; --ig-2: #FA7E1E; --ig-3: #D62976; --ig-4: #962FBF; --ig-5: #4F5BD5;
+  --ig-grad: radial-gradient(circle at 30% 107%, var(--ig-1) 0%, var(--ig-1) 6%, var(--ig-2) 28%, var(--ig-3) 55%, var(--ig-4) 75%, var(--ig-5) 100%);
 
   /* light theme (default) */
   --bg: #F3EDE2;
@@ -413,6 +416,135 @@ input[type=range]:disabled { opacity: .35; }
 .foot__social a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 500 1rem/1 var(--f-display); text-transform: uppercase; letter-spacing: .06em; }
 .foot__social a:hover { color: var(--lime); }
 .foot__fine { color: var(--fg-3); margin-top: 40px; }
+
+/* ------------------------------------------------------------ instagram sign (shared) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.igtile { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--ig-grad); color: #fff; box-shadow: 0 6px 18px -8px rgba(214, 41, 118, .7); }
+.igtile .ic { width: 58%; height: 58%; }
+.igtile--sm { width: 32px; height: 32px; border-radius: 9px; }
+.nav__ig { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 500 .95rem/1 var(--f-display); letter-spacing: .08em; text-transform: uppercase; padding: 4px; border-radius: 12px; }
+.nav__ig-t { opacity: .78; transition: opacity .2s; }
+.nav__ig:hover .nav__ig-t { opacity: 1; }
+.nav__ig:hover .igtile { transform: rotate(-6deg); }
+.nav__ig .igtile { transition: transform .25s var(--ease); }
+
+/* ------------------------------------------------------------ photo frames (shared) */
+/* A real photo, framed like a print on a contact sheet: lime crop marks at the corners. */
+.frame { position: relative; margin: 0; display: flex; flex-direction: column; }
+.frame picture { position: relative; display: block; border-radius: 3px; background: var(--bg-3); flex: 1 1 auto; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+.frame picture::after {
+  content: ""; position: absolute; inset: -7px; pointer-events: none; opacity: .55; transition: opacity .3s;
+  --m: var(--accent); --l: 16px; --w: 1.5px;
+  background:
+    linear-gradient(var(--m), var(--m)) 0 0 / var(--l) var(--w), linear-gradient(var(--m), var(--m)) 0 0 / var(--w) var(--l),
+    linear-gradient(var(--m), var(--m)) 100% 0 / var(--l) var(--w), linear-gradient(var(--m), var(--m)) 100% 0 / var(--w) var(--l),
+    linear-gradient(var(--m), var(--m)) 0 100% / var(--l) var(--w), linear-gradient(var(--m), var(--m)) 0 100% / var(--w) var(--l),
+    linear-gradient(var(--m), var(--m)) 100% 100% / var(--l) var(--w), linear-gradient(var(--m), var(--m)) 100% 100% / var(--w) var(--l);
+  background-repeat: no-repeat;
+}
+.frame__no { position: absolute; top: 12px; left: 12px; z-index: 2; color: #F2EEE6; background: rgba(11, 12, 10, .62); padding: 4px 7px 3px; border-radius: 3px; }
+.frame__cap { color: var(--fg); font: 500 1rem/1.25 var(--f-display); letter-spacing: .03em; text-transform: uppercase; }
+.frame__mats { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--lime); margin-bottom: 6px; font-size: .7rem; }
+.frame__mats span + span::before { content: "+"; margin-right: 10px; color: rgba(242, 238, 230, .5); }
+
+/* mid-job shot beside the build intro */
+.build__intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 5vw, 80px); align-items: end; }
+.midjob { width: clamp(250px, 25vw, 360px); transform: rotate(1.6deg); margin: 0 10px 8px 0; }
+.midjob picture { aspect-ratio: 1; box-shadow: var(--shadow); }
+.midjob .frame__tag { position: absolute; top: -12px; left: 16px; z-index: 2; transform: rotate(-3deg); font-size: .8rem; padding: 7px 11px 6px; }
+.midjob .frame__cap { margin-top: 12px; font-size: .95rem; color: var(--fg-2); }
+
+/* ------------------------------------------------------------ real yards */
+.yards { position: relative; padding: clamp(80px, 12vw, 150px) 0 clamp(80px, 10vw, 130px); overflow: hidden; isolation: isolate; }
+.yards__topo { position: absolute; inset: 0; z-index: -1; background: url(../assets/topo-tile.svg) 0 0 / 820px; opacity: .1; -webkit-mask-image: linear-gradient(180deg, #000, transparent 60%); mask-image: linear-gradient(180deg, #000, transparent 60%); }
+.yards__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: end; margin-bottom: clamp(34px, 4.4vw, 56px); }
+.yards__head .h2 { margin-bottom: 18px; }
+.yards__filter { justify-content: flex-end; }
+
+.yards__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.shot picture { aspect-ratio: 1.34; }
+.shot--big picture { aspect-ratio: auto; }
+.shot--a { grid-column: 1 / 9; grid-row: 1 / 3; }
+.shot--b { grid-column: 9 / 13; grid-row: 1; }
+.shot--c { grid-column: 9 / 13; grid-row: 2; }
+.shot--d { grid-column: 5 / 13; grid-row: 3 / 5; }
+.shot--e { grid-column: 1 / 5; grid-row: 3; }
+.shot--f { grid-column: 1 / 5; grid-row: 4; }
+.shot .frame__cap {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 40px 16px 14px; border-radius: 0 0 3px 3px;
+  background: linear-gradient(180deg, transparent, rgba(8, 9, 7, .82) 55%); color: #F2EEE6;
+}
+.shot--big .frame__cap { padding: 60px 22px 18px; font-size: 1.2rem; }
+.shot { transition: opacity .4s var(--ease), filter .4s var(--ease); }
+.shot.is-dim { opacity: .2; filter: grayscale(1); }
+.shot.is-match picture::after { opacity: 1; --w: 2.5px; --l: 22px; }
+
+/* the sign: whole band is one link straight to the profile */
+.igband {
+  margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(18px, 3vw, 40px);
+  padding: 18px clamp(18px, 3vw, 34px) 18px 18px; border: 1.5px solid var(--line-2); border-radius: 18px; background: var(--bg-2);
+  text-decoration: none; color: var(--fg); transition: border-color .25s, background-color .25s;
+}
+.igband:hover { border-color: var(--lime); background: var(--bg-3); }
+.igband__post { position: relative; width: clamp(110px, 12vw, 164px); aspect-ratio: 1; }
+.igband__post picture { display: block; width: 100%; height: 100%; }
+.igband__post img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+.igband__post .igtile { position: absolute; right: -12px; bottom: -12px; width: 48px; height: 48px; border-radius: 14px; outline: 4px solid var(--bg-2); transition: outline-color .25s, transform .3s var(--ease); }
+.igband:hover .igband__post .igtile { outline-color: var(--bg-3); transform: rotate(-6deg); }
+.igband__copy { display: grid; gap: 8px; min-width: 0; }
+.igband__k { color: var(--lime); }
+.igband__handle { font: 700 clamp(1.5rem, 3.4vw, 3rem)/1 var(--f-display); letter-spacing: .005em; }
+.igband__sub { color: var(--fg-2); font-size: 1rem; }
+.igband__go {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 2px solid var(--line-2);
+  font: 600 1.02rem/1 var(--f-display); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; transition: border-color .25s, background-color .25s, color .25s;
+}
+.igband:hover .igband__go { border-color: var(--lime); background: var(--lime); color: var(--black); }
+
+/* materials panel -> real photos */
+.mat__jobs { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--lime); font: 600 1rem/1 var(--f-display); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; border-bottom: 1.5px solid rgba(125, 194, 67, .5); padding-bottom: 5px; }
+.mat__jobs:hover { border-bottom-color: var(--lime); }
+
+/* footer sign */
+.foot__ig { gap: 12px !important; text-transform: none !important; letter-spacing: .01em !important; font-size: 1.12rem !important; }
+.foot__ig > span:last-child { display: grid; gap: 4px; }
+.foot__igk { color: var(--fg-3); font-size: .7rem; }
+
+@media (max-width: 1100px) {
+  .nav__ig-t { display: none; }
+}
+@media (max-width: 860px) {
+  .nav__right { gap: 10px; }
+  .build__intro { grid-template-columns: 1fr; }
+  .midjob { width: min(100%, 330px); margin: 14px 0 0 6px; }
+  .yards__head { grid-template-columns: 1fr; }
+  .yards__filter { justify-content: flex-start; }
+  .yards__grid { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+  .shot--a, .shot--b, .shot--c, .shot--d, .shot--e, .shot--f { grid-column: auto; grid-row: auto; }
+  .shot--big { grid-column: 1 / -1; }
+  .shot--big picture { aspect-ratio: 4 / 3; }
+  .shot picture { aspect-ratio: 1; }
+  .shot .frame__cap, .shot--big .frame__cap { position: static; background: none; color: var(--fg); padding: 10px 2px 0; font-size: .92rem; }
+  .shot--big .frame__cap { font-size: 1rem; }
+  .frame__mats { font-size: .64rem; gap: 2px 8px; margin-bottom: 4px; }
+  .frame__mats span + span::before { margin-right: 8px; }
+  .frame picture::after { --l: 12px; inset: -5px; }
+  .igband { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "post k" "post sub" "h h" "go go"; padding: 16px; gap: 8px 18px; align-items: end; }
+  .igband__copy { display: contents; }
+  .igband__post { grid-area: post; width: 84px; margin-bottom: 4px; }
+  .igband__k { grid-area: k; align-self: end; }
+  .igband__sub { grid-area: sub; align-self: start; }
+  .igband__handle { grid-area: h; margin-top: 12px; }
+  .igband__go { grid-area: go; margin-top: 8px; }
+  .yards__filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; }
+  .yards__filter::-webkit-scrollbar { display: none; }
+  .yards__filter button { flex: none; padding: 8px 12px; font-size: .84rem; }
+  .igband__post .igtile { width: 38px; height: 38px; border-radius: 11px; right: -9px; bottom: -9px; }
+  .igband__handle { font-size: clamp(1.3rem, 7.2vw, 1.9rem); }
+  .igband__sub { font-size: .92rem; }
+  .igband__go { grid-column: 1 / -1; justify-content: center; border-color: var(--lime); background: var(--lime); color: var(--black); }
+}
 
 /* ------------------------------------------------------------ mobile dock */
 .dock { display: none; }
