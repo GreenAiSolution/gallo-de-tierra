@@ -55,6 +55,8 @@ window.I18N = {
     "ig.sub": "Más fotos del trabajo.",
     "ig.open": "Abrir Instagram",
     "ig.aria": "Instagram: @gallo_de_tierralandscape (se abre en otra pestaña)",
+    "fb.also": "También en Facebook",
+    "fb.aria": "Facebook: Gallo De Tierra Landscape LLC (se abre en otra pestaña)",
     "sketch.k": "04 / Te toca",
     "sketch.h": "Diseña tu patio.",
     "sketch.lead": "Escoge enfrente o atrás. Toca un área y escoge qué lleva. Luego mándaselo a Isaac por texto para un estimado gratis. Aquí no hay precios: cada patio es distinto, por eso primero lo ve.",

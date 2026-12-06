@@ -52,7 +52,7 @@
   /* ------------------------------------------------------------ nav */
   const nav = $("#nav");
   const hero = $(".hero");
-  const onScrollNav = () => nav.classList.toggle("is-solid", scrollY > hero.offsetHeight * 0.55);
+  const onScrollNav = () => nav.classList.toggle("is-solid", scrollY > (innerWidth <= 860 ? 40 : hero.offsetHeight * 0.55));
   addEventListener("scroll", onScrollNav, { passive: true });
 
   /* ------------------------------------------------------------ hero topo lines */
@@ -553,7 +553,8 @@
       r.setAttribute("x", b.x - 12); r.setAttribute("y", b.y - 7);
       r.setAttribute("width", b.width + 24); r.setAttribute("height", b.height + 14);
       const left = b.x - 12, right = b.x + b.width + 12;
-      const shift = right > 994 ? 994 - right : left < 6 ? 6 - left : 0;
+      const pad = innerWidth <= 860 ? 34 : 6; // phones: keep tags off the plan edge
+      const shift = right > 1000 - pad ? 1000 - pad - right : left < pad ? pad - left : 0;
       if (shift) pg.setAttribute("transform", `translate(${shift.toFixed(1)} 0)`);
     });
   }
